@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Budget Calculator Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PERSONAL FINANCE DASHBOARD</p>
+      <h1>Home Budget Calculator</h1>
+      <p class="subtitle">Plan better. Spend smarter. Save more.</p>
+    </div>
+    <div class="month-box">
+      <label for="monthFilter">View month</label>
+      <input type="month" id="monthFilter">
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid">
+      <article class="summary-card income-card">
+        <span class="card-label">Monthly income</span><strong id="income">₹0</strong>
+        <span class="card-note">Your planned income</span>
+      </article>
+      <article class="summary-card expense-card">
+        <span class="card-label">Total expenses</span><strong id="expenses">₹0</strong>
+        <span class="card-note"><span id="incomeSpentPercent">0%</span> of income used</span>
+      </article>
+      <article class="summary-card balance-card">
+        <span class="card-label">Remaining balance</span><strong id="balance">₹0</strong>
+        <span class="card-note"><span id="remainingPercent">0%</span> of income remaining</span>
+      </article>
+      <article class="summary-card savings-card">
+        <span class="card-label">Savings rate</span><strong id="savingsRate">0%</strong>
+        <span class="card-note">Share of income left over</span>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">GET STARTED</p><h2>Monthly settings</h2></div>
+        </div>
+        <form id="settingsForm" class="form-grid">
+          <label>Monthly income (₹)<input type="number" id="incomeInput" min="0" step="0.01" placeholder="e.g. 30000" required></label>
+          <label>Monthly spending limit (₹)<input type="number" id="budgetInput" min="0" step="0.01" placeholder="e.g. 20000"></label>
+          <label>Savings goal (₹)<input type="number" id="goalInput" min="0" step="0.01" placeholder="e.g. 5000"></label>
+          <button type="submit" class="primary-btn">Save monthly settings</button>
+        </form>
+
+        <div class="ring-grid">
+          <div class="ring-card">
+            <div class="ring" id="budgetRing"><div class="ring-center"><strong id="budgetPercent">0%</strong><span>Budget used</span></div></div>
+            <p id="budgetMessage" class="muted">Set a spending limit to track your budget.</p>
+          </div>
+          <div class="ring-card">
+            <div class="ring savings-ring" id="goalRing"><div class="ring-center"><strong id="goalPercent">0%</strong><span>Goal progress</span></div></div>
+            <p id="goalMessage" class="muted">Set a savings goal to track your progress.</p>
+          </div>
+        </div>
+        <div class="budget-progress">
+          <div class="progress-heading"><span>Income spent</span><strong id="incomeProgressLabel">0%</strong></div>
+          <div class="progress-track"><div id="incomeProgressBar" class="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">TRACK YOUR SPENDING</p><h2>Add an expense</h2></div>
+        </div>
+        <form id="expenseForm" class="form-grid">
+          <label>Expense name<input type="text" id="expenseName" maxlength="50" placeholder="e.g. Groceries" required></label>
+          <label>Category
+            <select id="category" required>
+              <option value="">Choose a category</option><option>Food</option><option>Rent</option><option>Transport</option>
+              <option>Shopping</option><option>Education</option><option>Medical</option><option>Electricity</option>
+              <option>Internet & Mobile</option><option>Entertainment</option><option>Other</option>
+            </select>
+          </label>
+          <label>Amount (₹)<input type="number" id="amount" min="0.01" step="0.01" placeholder="e.g. 500" required></label>
+          <label>Date<input type="date" id="expenseDate" required></label>
+          <button type="submit" class="primary-btn">＋ Add expense</button>
+        </form>
+        <div class="tip-box"><strong>Smart budget alert</strong><p id="alertText">Add expenses and set a budget to receive spending alerts.</p></div>
+      </div>
+    </section>
+
+    <section class="content-grid lower-grid">
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">VISUAL SUMMARY</p><h2>Category breakdown</h2></div></div>
+        <div class="chart-wrap">
+          <canvas id="expenseChart" width="420" height="280" aria-label="Expense category doughnut chart"></canvas>
+          <p id="chartEmpty" class="muted">Add expenses to see your spending chart.</p>
+        </div>
+        <div id="chartLegend" class="legend"></div>
+        <div class="category-percentages">
+          <h3>Percentage by category</h3>
+          <div id="categoryBars"><p class="muted">Category percentages will appear here.</p></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">QUICK INSIGHT</p><h2>Budget insights</h2></div></div>
+        <div class="insight-box"><span class="insight-icon">💡</span><p id="insightText">Your spending insights will appear here after you add expenses.</p></div>
+        <div class="mini-stat"><span>Highest spending category</span><strong id="topCategory">—</strong></div>
+        <div class="mini-stat"><span>Number of transactions</span><strong id="transactionCount">0</strong></div>
+        <div class="mini-stat"><span>Average expense</span><strong id="averageExpense">₹0</strong></div>
+        <div class="comparison-box">
+          <h3>Monthly comparison</h3>
+          <p id="comparisonText">Add expenses to compare months.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading history-heading">
+        <div><p class="eyebrow">YOUR RECORDS</p><h2>Expense history</h2></div>
+        <div class="history-actions">
+          <input type="search" id="searchInput" placeholder="Search expense..." aria-label="Search expenses">
+          <select id="categoryFilter" aria-label="Filter expenses by category">
+            <option value="All">All categories</option><option>Food</option><option>Rent</option><option>Transport</option>
+            <option>Shopping</option><option>Education</option><option>Medical</option><option>Electricity</option>
+            <option>Internet & Mobile</option><option>Entertainment</option><option>Other</option>
+          </select>
+          <button id="exportBtn" type="button" class="secondary-btn">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead>
+          <tbody id="expenseList"><tr><td colspan="5" class="empty-row">No expenses added yet.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="history-footer"><span id="historyCount">0 records</span><button id="clearBtn" type="button" class="danger-btn">Clear this month's records</button></div>
+    </section>
+    <p class="privacy-note">🔒 Your entries are stored in this browser on this device using local storage.</p>
+  </main>
+  <footer>Home Budget Calculator Pro · Student Mini Project</footer>
+  <script src="script.js"></script>
+</body>
+</html>
